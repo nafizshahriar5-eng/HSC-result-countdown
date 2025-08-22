@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSC result count down</title>
+<style>
+  body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f4f8; }
+  .container { background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+  .time { font-size: 2.5em; font-weight: bold; margin: 10px 0; }
+  .label { font-size: 1em; color: #555; }
+</style>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(to bottom right, #c1e1f0, #ffffff);
+  }
+  .container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  }
+  .time { font-size: 2.5em; font-weight: bold; margin: 10px 0; color: #2a7f62; }
+  .label { font-size: 1em; color: #555; }
+  h1 { color: #1b4f72; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>HSC result count down</h1>
+  <p>আজ থেকে <span id="daysCeil">0</span> দিন বাকি</p>
+  <div class="time">
+    <span id="days">00</span> দিন
+    <span id="hours">00</span> ঘন্টা
+    <span id="minutes">00</span> মিনিট
+    <span id="seconds">00</span> সেকেন্ড
+  </div>
+</div>
+<script>
+const targetDate = new Date('2025-10-12T10:00:00+06:00'); // Updated to 12 Oct 2025, 10 AM Bangladesh time
+
+function updateCountdown() {
+  const now = new Date();
+  let diff = targetDate - now;
+  if(diff < 0) diff = 0;
+
+  const totalSeconds = Math.floor(diff / 1000);
+  const days = Math.floor(totalSeconds / (24*3600));
+  const hours = Math.floor((totalSeconds % (24*3600)) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const daysCeil = Math.ceil(diff / (24*3600*1000));
+
+  document.getElementById('daysCeil').textContent = daysCeil;
+  document.getElementById('days').textContent = String(days).padStart(2,'0');
+  document.getElementById('hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('minutes').textContent = String(minutes).padStart(2,'0');
+  document.getElementById('seconds').textContent = String(seconds).padStart(2,'0');
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
